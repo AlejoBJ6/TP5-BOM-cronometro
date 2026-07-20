@@ -1,0 +1,184 @@
+/* Variables del Diseño Premium */
+:root {
+  --bg-color: #0d0f14;
+  --card-bg: rgba(20, 24, 33, 0.6);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --glow-cyan: rgba(0, 242, 254, 0.6);
+  --glow-purple: rgba(185, 29, 250, 0.6);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  
+  /* Colores de los botones */
+  --color-start: #10b981;
+  --color-start-glow: rgba(16, 185, 129, 0.4);
+  --color-pause: #f59e0b;
+  --color-pause-glow: rgba(245, 158, 11, 0.4);
+  --color-reset: #ef4444;
+  --color-reset-glow: rgba(239, 68, 68, 0.4);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Efectos de luces decorativos de fondo */
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.bg-glow-1 {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  top: -10%;
+  left: -10%;
+}
+
+.bg-glow-2 {
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, #b91dfa 0%, #e0c3fc 100%);
+  bottom: -10%;
+  right: -10%;
+}
+
+.stopwatch-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stopwatch-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(0, 242, 254, 0.1);
+}
+
+.stopwatch-title {
+  font-weight: 800;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg, #00f2fe, #b91dfa);
+  background-clip: text;
+  color: transparent;
+  font-size: 1.8rem;
+}
+
+.timer-display-container {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  padding: 2.5rem 1.5rem;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.timer-digits {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  font-weight: bold;
+  color: #00f2fe;
+  text-shadow: 0 0 20px var(--glow-cyan);
+  letter-spacing: 2px;
+  line-height: 1;
+  transition: text-shadow 0.3s ease, color 0.3s ease;
+}
+
+.timer-digits.active {
+  color: #00f2fe;
+  text-shadow: 0 0 25px var(--glow-cyan), 0 0 50px rgba(0, 242, 254, 0.3);
+}
+
+.timer-digits.paused {
+  color: #f59e0b;
+  text-shadow: 0 0 25px var(--glow-pause-glow);
+}
+
+.timer-ms {
+  font-size: clamp(1.6rem, 5.5vw, 2.2rem); 
+  opacity: 0.85;
+}
+
+/* Botones de Control */
+.btn-control {
+  width: clamp(55px, 12vw, 65px); 
+  height: clamp(55px, 12vw, 65px); 
+  border-radius: 50%;
+  border: none;
+  color: #ffffff;
+  display: inline-flex;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-control:active {
+  transform: scale(0.92);
+}
+
+/* Iniciar (Play) */
+.btn-start {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 8px 20px var(--color-start-glow);
+}
+
+.btn-start:hover:not(:disabled) {
+  box-shadow: 0 12px 25px var(--color-start-glow), 0 0 15px #10b981;
+  transform: translateY(-3px);
+}
+
+/* Pausar */
+.btn-pause {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  box-shadow: 0 8px 20px var(--color-pause-glow);
+}
+
+.btn-pause:hover:not(:disabled) {
+  box-shadow: 0 12px 25px var(--color-pause-glow), 0 0 15px #f59e0b;
+  transform: translateY(-3px);
+}
+
+/* Reset */
+.btn-reset {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 8px 20px var(--color-reset-glow);
+}
+
+.btn-reset:hover:not(:disabled) {
+  box-shadow: 0 12px 25px var(--color-reset-glow), 0 0 15px #ef4444;
+  transform: translateY(-3px);
+}
+
+/* Botones deshabilitados */
+.btn-control:disabled {
+  background: #272c35;
+  color: #4b5563;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Animaciones */
+@keyframes pulseGlow {
+  0%, 100% {
+    text-shadow: 0 0 20px var(--glow-cyan);
+  }
+  50% {
+    text-shadow: 0 0 35px var(--glow-cyan), 0 0 10px var(--glow-cyan);
+  }
+}
+
+.timer-digits.active {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
